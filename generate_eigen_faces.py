@@ -4,7 +4,7 @@ from sklearn.decomposition import PCA
 import joblib
 
 # CONFIG
-N_COMPONENTS = 350
+N_COMPONENTS = 150
 N_DISPLAY = 25
 
 # LOAD + PREPROCESS
@@ -41,6 +41,24 @@ plt.subplot(1,2,2); plt.title(f"Reconstructed ({N_COMPONENTS})")
 plt.imshow(recon, cmap='gray'); plt.axis('off')
 
 plt.tight_layout(); plt.show()
+
+# EXPLAINED VARIANCE
+
+explained = pca.explained_variance_ratio_
+cumulative = np.cumsum(explained)
+
+plt.figure(figsize=(8,5))
+
+plt.plot(explained, label="Individual Variance")
+plt.plot(cumulative, label="Cumulative Variance")
+
+plt.xlabel("Number of Components")
+plt.ylabel("Variance Explained")
+plt.title("Explained Variance by PCA Components")
+plt.legend()
+
+plt.grid()
+plt.show()
 
 # SAVE
 joblib.dump(pca, "pca_model.pkl")
